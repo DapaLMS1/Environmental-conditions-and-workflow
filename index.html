@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Conditions and Workflow</title>
+    <style>
+        :root {
+            --deep-purple: #532A8C;
+            --soft-lavender: #9D8ABB;
+            --bright-green: #7ABF49;
+            --light-green: #96BF78;
+            --off-white: #F2F2F2;
+            --highlight-purple: #C3ACE8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--soft-lavender);
+        }
+
+        .header-section {
+            background-color: var(--deep-purple);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header-section p {
+            margin: 10px 0 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        thead th {
+            background-color: var(--highlight-purple);
+            color: var(--deep-purple);
+            text-align: left;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--soft-lavender);
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--off-white);
+        }
+
+        tbody tr:hover {
+            background-color: #f9f7fc;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--soft-lavender);
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        .feature-cell {
+            font-weight: bold;
+            color: var(--deep-purple);
+            width: 20%;
+        }
+
+        .requirement-cell {
+            width: 30%;
+            font-weight: 500;
+        }
+
+        .purpose-cell {
+            width: 50%;
+            font-style: italic;
+            color: #555;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background-color: var(--light-green);
+            color: white;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr {
+                border: 1px solid var(--soft-lavender);
+                margin-bottom: 10px;
+            }
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 40%;
+                width: auto !important;
+            }
+            td:before {
+                position: absolute;
+                top: 15px;
+                left: 15px;
+                width: 30%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                color: var(--deep-purple);
+                content: attr(data-label);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <h1>Environmental Conditions & Workflow</h1>
+        <p>The physical layout of the sterilisation area is designed to prevent cross-contamination through strict zoning and airflow.</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Requirement</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="feature-cell" data-label="Feature">Workflow</td>
+                <td class="requirement-cell" data-label="Requirement">Unidirectional (One-way)</td>
+                <td class="purpose-cell" data-label="Purpose">
+                    Prevents "dirty" items from doubling back into clean areas.
+                    <br>
+                    <span class="status-badge" style="background-color: var(--bright-green);">Safety Protocol</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="feature-cell" data-label="Feature">Zoning</td>
+                <td class="requirement-cell" data-label="Requirement">Contaminated &rarr; Clean &rarr; Sterile</td>
+                <td class="purpose-cell" data-label="Purpose">Clearly separates dirty instruments, packing areas, and storage.</td>
+            </tr>
+            <tr>
+                <td class="feature-cell" data-label="Feature">Airflow</td>
+                <td class="requirement-cell" data-label="Requirement">Positive Pressure in Sterile zones</td>
+                <td class="purpose-cell" data-label="Purpose">
+                    Air flows from clean to dirty to keep airborne contaminants out of storage.
+                    <br>
+                    <span class="status-badge">Engineered Control</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
